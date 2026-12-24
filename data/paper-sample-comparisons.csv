@@ -1,0 +1,16 @@
+metric,sample,reference,kiosk,unit,source_table
+Body temperature,1,36.8,36.7,C,I
+Body temperature,2,37.2,37.0,C,I
+Body temperature,3,38.0,37.8,C,I
+Body temperature,4,36.5,36.6,C,I
+Body temperature,5,37.8,37.6,C,I
+Blood oxygen saturation,1,98,97,percent,II
+Blood oxygen saturation,2,97,96,percent,II
+Blood oxygen saturation,3,95,95,percent,II
+Blood oxygen saturation,4,99,98,percent,II
+Blood oxygen saturation,5,96,95,percent,II
+Pulse rate,1,76,75,bpm,III
+Pulse rate,2,82,83,bpm,III
+Pulse rate,3,70,71,bpm,III
+Pulse rate,4,88,87,bpm,III
+Pulse rate,5,74,73,bpm,III

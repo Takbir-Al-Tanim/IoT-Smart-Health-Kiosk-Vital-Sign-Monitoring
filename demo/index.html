@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive, synthetic demonstration of a low-cost IoT smart health kiosk research prototype.">
+<title>Smart Health Kiosk — Interactive Demo</title>
+<link rel="stylesheet" href="style.css">
+<script src="simulator.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">+</span><div><strong>Smart Health Kiosk</strong><small>IoT research prototype · IUB</small></div></div>
+  <div class="top-actions"><span class="demo-badge"><span class="dot"></span> Simulation only</span><a href="../README.md">Project documentation ↗</a></div>
+</header>
+<main class="shell">
+  <section class="intro">
+    <div><h1>From sensors to dashboard</h1><p>Explore the five steps of the kiosk's data flow without connecting any hardware.</p></div>
+    <div class="actions">
+      <button class="primary" id="play" type="button">▶ Play demo</button>
+      <button id="step" type="button">Next step</button>
+      <button id="reset" type="button">Reset</button>
+    </div>
+  </section>
+  <section class="card pipeline">
+    <div class="section-head"><h2>System workflow</h2><span id="progress-label">Ready to start</span></div>
+    <div class="steps" id="steps" aria-label="Data-flow steps">
+      <div class="stage"><span class="stage-icon">01</span><strong>Sense</strong><small>Sensor inputs</small></div>
+      <span class="connector" aria-hidden="true"></span>
+      <div class="stage"><span class="stage-icon">02</span><strong>Process</strong><small>Controller</small></div>
+      <span class="connector" aria-hidden="true"></span>
+      <div class="stage"><span class="stage-icon">03</span><strong>Display</strong><small>LCD + buzzer</small></div>
+      <span class="connector" aria-hidden="true"></span>
+      <div class="stage"><span class="stage-icon">04</span><strong>Transfer</strong><small>Wi-Fi + cloud</small></div>
+      <span class="connector" aria-hidden="true"></span>
+      <div class="stage"><span class="stage-icon">05</span><strong>Review</strong><small>Dashboard</small></div>
+    </div>
+    <div class="current" aria-live="polite"><strong id="stage-title">Ready when you are</strong><span id="stage-detail">Press Play or Next step to begin a synthetic measurement cycle.</span></div>
+  </section>
+
+  <div class="workspace">
+    <section class="card metrics">
+      <div class="section-head"><h2>Virtual sensor display</h2><span id="local-sample">No local sample yet</span></div>
+      <div class="metric-grid">
+        <article class="metric"><span>Body temperature</span><div><strong id="temp">—</strong><small>°C</small></div><span>DS18B20</span></article>
+        <article class="metric"><span>Blood oxygen</span><div><strong id="spo2">—</strong><small>%</small></div><span>MAX30100</span></article>
+        <article class="metric"><span>Pulse rate</span><div><strong id="pulse">—</strong><small>bpm</small></div><span>MAX30100</span></article>
+        <article class="metric"><span>Room temperature</span><div><strong id="room">—</strong><small>°C</small></div><span>DHT11</span></article>
+        <article class="metric"><span>Room humidity</span><div><strong id="humidity">—</strong><small>% RH</small></div><span>DHT11</span></article>
+        <article class="metric muted"><span>Blood pressure</span><div><strong class="not-modeled">Not modeled</strong></div><span>Sensor details unavailable</span></article>
+      </div>
+      <div class="wave-head"><h3>ECG signal illustration</h3><span>AD8232 concept · not measured</span></div>
+      <canvas id="ecg" role="img" aria-label="Stylized illustrative signal, not an actual electrocardiogram"></canvas>
+      <p class="chart-note">The waveform is a visual placeholder; it cannot be used to interpret a heart rhythm.</p>
+    </section>
+    <aside class="card controls">
+      <h2>Virtual kiosk controls</h2>
+      <div class="control-row"><div><strong>Wi-Fi connection</strong><small>Test what happens offline.</small></div><button id="wifi" class="switch" type="button" role="switch" aria-checked="true"><span>On</span></button></div>
+      <div class="control-row"><div><strong>Test event</strong><small>Send a manual buzzer event, not a medical alert.</small></div><button id="event" type="button">Trigger</button></div>
+      <div class="lcd-wrap"><span class="label">16 × 2 LCD (virtual)</span><div class="lcd" id="lcd"><span id="lcd1">Ready</span><span id="lcd2">No sample</span></div></div>
+      <div class="event-status" id="event-status" aria-live="polite">No demo event queued.</div>
+      <div class="cloud-panel">
+        <h3>Cloud connection</h3>
+        <div class="cloud-stat"><span>Delivered samples</span><strong id="delivered">0</strong></div>
+        <div class="cloud-stat"><span>Skipped transfers</span><strong id="skipped">0</strong></div>
+        <div class="cloud-stat"><span>Latest cloud sample</span><strong id="cloud-id">—</strong></div>
+        <small id="cloud-note">No readings sent yet.</small>
+      </div>
+    </aside>
+  </div>
+  <section class="card history">
+    <div class="section-head"><div><h2>Cloud history</h2><p>Only synthetic samples that reached the virtual dashboard.</p></div><button id="download" disabled type="button">↓ Export CSV</button></div>
+    <div class="trend-head"><h3>Pulse rate (synthetic bpm)</h3><span id="trend-count">0 points</span></div>
+    <canvas id="trend" role="img" aria-label="Chart of delivered synthetic pulse rate samples"></canvas>
+    <div class="table-wrap"><table><thead><tr><th>Sample</th><th>Body °C</th><th>SpO₂ %</th><th>Pulse bpm</th><th>Room °C</th><th>Humidity %</th><th>Test event</th></tr></thead><tbody id="history-rows"><tr><td colspan="7" class="empty">No samples delivered.</td></tr></tbody></table></div>
+  </section>
+  <footer>Educational demonstration · synthetic data only · not a diagnostic or clinical monitoring device.</footer>
+</main>
+</body>
+</html>

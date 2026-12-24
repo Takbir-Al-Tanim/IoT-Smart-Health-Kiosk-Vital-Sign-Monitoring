@@ -1,0 +1,13 @@
+{
+  "source": "synthetic_demo",
+  "sample": {
+    "id": 1,
+    "bodyTempC": 36.9,
+    "spo2Percent": 98,
+    "pulseBpm": 77,
+    "roomTempC": 27.5,
+    "humidityPercent": 56,
+    "testEvent": false
+  },
+  "note": "Illustrative values from the browser simulator, not measurements from a patient or the original hardware."
+}
